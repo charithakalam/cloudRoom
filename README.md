@@ -53,13 +53,3 @@ CloudRoom is a web-based campus engagement platform designed to connect students
 ### Database
 - SQLite
 
----
-
-## 📌 Problem Solved
-
-Traditional campus event communication depends on multiple platforms like social media, emails, and Google Forms, causing confusion and low participation.
-
-CloudRoom solves this by providing a **single digital platform** where all campus opportunities are available in one place. :contentReference[oaicite:1]{index=1}
-
-pip install -r requirements.txt
-python app.py
