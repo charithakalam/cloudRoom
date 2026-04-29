@@ -1,0 +1,46 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="card p-4" style="max-width:900px; margin:auto;">
+  <h3 class="mb-3">User profile — {{ user.name }} ({{ user.username }})</h3>
+
+  <dl class="row">
+    <dt class="col-sm-3">Email</dt><dd class="col-sm-9">{{ user.email }}</dd>
+    <dt class="col-sm-3">Mobile</dt><dd class="col-sm-9">{{ user.mobile or '-' }}</dd>
+    <dt class="col-sm-3">Roll Number</dt><dd class="col-sm-9">{{ user.roll_number or '-' }}</dd>
+
+    <dt class="col-sm-3">College</dt><dd class="col-sm-9">{{ user.college or '-' }}</dd>
+    <dt class="col-sm-3">Branch</dt><dd class="col-sm-9">{{ user.branch or '-' }}</dd>
+    <dt class="col-sm-3">Year</dt><dd class="col-sm-9">{{ user.year or '-' }}</dd>
+
+    <dt class="col-sm-3">Skills</dt><dd class="col-sm-9">{{ user.skills or '-' }}</dd>
+
+    <dt class="col-sm-3">CodeChef</dt><dd class="col-sm-9">{{ user.codechef or '-' }}</dd>
+    <dt class="col-sm-3">HackerRank</dt><dd class="col-sm-9">{{ user.hackerrank or '-' }}</dd>
+    <dt class="col-sm-3">LeetCode</dt><dd class="col-sm-9">{{ user.leetcode or '-' }}</dd>
+
+    <a href="{{ url_for('edit_user', user_id=user.id) }}" class="btn btn-outline-primary mb-3">✏️ Edit Profile</a>
+
+    <dt class="col-sm-3">Resume</dt>
+    <dd class="col-sm-9">
+      {% if user.resume_filename %}
+        <a href="{{ url_for('uploaded_file', filename=user.resume_filename) }}" target="_blank">Open Resume</a>
+      {% else %} -
+      {% endif %}
+    </dd>
+
+    <dt class="col-sm-3">Certificates</dt>
+    <dd class="col-sm-9">
+      {% if user.certificates_filename %}
+        <a href="{{ url_for('uploaded_file', filename=user.certificates_filename) }}" target="_blank">Open Certificates</a>
+      {% else %} -
+      {% endif %}
+    </dd>
+
+    <dt class="col-sm-3">Joined</dt><dd class="col-sm-9">{{ user.created_at.strftime('%Y-%m-%d %H:%M') if user.created_at }}</dd>
+  </dl>
+
+  <div class="mt-3">
+    <a class="btn btn-secondary" href="{{ url_for('list_users') }}">Back to users</a>
+  </div>
+</div>
+{% endblock %}
